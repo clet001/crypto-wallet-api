@@ -3,6 +3,6 @@ name = "crypto-wallet-api"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
-    "lenapi>=0.1.4.10",
+    "lenapi[mysql,async-mysql]>=0.1.4.10",
     "python-dotenv>=1.2.4",
 ]

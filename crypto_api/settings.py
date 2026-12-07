@@ -1,4 +1,4 @@
-"""Project settings for lenApp."""
+"""Project settings for the crypto wallet API."""
 
 import os
 from pathlib import Path
@@ -10,13 +10,13 @@ from dotenv import load_dotenv
 load_dotenv(BASE_DIR.parent / ".env")
 PROJECT_NAME = "crypto_api"
 PROJECT_NAMESPACE = "crypto_wallet_api_crypto_api"
-API_TITLE = "lenApp"
+API_TITLE = "Crypto Wallet API"
 API_VERSION = "0.1.0"
-DEBUG = True  # Development traceback logging; set False before production.
+DEBUG = False
 DOCS_URL = "/docs/"
 REDOC_URL = "/redoc/"  # Set to None to disable ReDoc.
 OPENAPI_URL = "/openapi.json"
-SAFE_GUARD_DOCS_URL = False  # Set True to require an admin login for docs and OpenAPI.
+SAFE_GUARD_DOCS_URL = True  # Create an admin after the first migration to access docs.
 DOCS_SESSION_LIFETIME_SECONDS = 3600
 DOCS_COOKIE_SECURE = None  # None follows the ASGI HTTPS scheme; set True behind a TLS proxy.
 DOCS_LOGIN_MAX_ATTEMPTS = 5  # Failed docs sign-ins allowed per client IP in the time window.
@@ -37,18 +37,21 @@ SECURITY_STORAGE = "database"
 REDIS_URL = "redis://127.0.0.1:6379/0"
 CACHE_BACKEND = "memory"  # "memory", "database", or "redis".
 # Optional fixed-window request quotas. Scopes: "ip", "anonymous", "authenticated".
-THROTTLE_RATES = {}  # Example: {"anonymous": "60/minute", "authenticated": "300/minute"}
+THROTTLE_RATES = {
+    "ip": "120/minute",
+    "anonymous": "60/minute",
+    "authenticated": "300/minute",
+}
 # run uses these values; blank HOST falls back to 127.0.0.1.
 HOST = ""
 PORT = 8009
 WEBSOCKET_ALLOWED_ORIGINS = []
-DATABASE_TYPE = "sqlite"  # "sqlite", "mysql", "postgresql", or "mongodb".
-DATABASE_URL = f"sqlite:///{BASE_DIR / 'lenapi.db'}"
-# SQL connections close when a request/session returns them to the pool by default.
-# Set a positive age to reuse them; expired connections are recycled on checkout.
-DATABASE_CONN_MAX_AGE = 0  # seconds; 0 closes a connection when it returns to the pool.
-DATABASE_POOL_SIZE = 5  # Maximum retained/check-out pool slots per sync or async engine.
-DATABASE_MAX_OVERFLOW = 0  # Extra simultaneous connections beyond DATABASE_POOL_SIZE.
+DATABASE_TYPE = "mysql"
+DATABASE_URL = os.environ["DATABASE_URL"]
+# Recycle MySQL connections before server wait_timeout; pool_pre_ping is also enabled.
+DATABASE_CONN_MAX_AGE = 300  # seconds; 0 closes a connection when it returns to the pool.
+DATABASE_POOL_SIZE = 10  # Maximum retained/check-out pool slots per sync or async engine.
+DATABASE_MAX_OVERFLOW = 5  # Extra simultaneous connections beyond DATABASE_POOL_SIZE.
 DATABASE_POOL_TIMEOUT = 30  # Seconds to wait for a pool slot before raising an error.
 # Optional when DATABASE_URL already contains a MongoDB database path.
 MONGODB_DATABASE = os.getenv("MONGODB_DATABASE", "")

@@ -1,20 +1,6 @@
-"""Define project-specific database models here.
+"""Framework model registry exporting all sector ORM models for LenAPI and Alembic."""
 
-The framework-provided User model is included in the first migration
-automatically. Subclass it here to add columns to the same user table; the
-migration command detects those added columns.
-"""
+from crypto_api.apps.transactions.models import Transaction
+from crypto_api.apps.wallets.models import Wallet
 
-# Uncomment this example to extend the framework User table:
-# from sqlalchemy import false
-#
-# from lenapi import model
-# from lenapi.models import User as BaseUser
-#
-# class User(BaseUser):
-#     bio = model.TextField(default="", nullable=True)
-#     is_verified = model.BooleanField(
-#         default=False, nullable=False, server_default=false()
-#     )
-
-# Define other project models below as needed.
+__all__ = ["Transaction", "Wallet"]
